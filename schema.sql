@@ -249,7 +249,7 @@ ALTER TABLE services ADD COLUMN IF NOT EXISTS technologies VARCHAR(300) NOT NULL
 ALTER TABLE services ADD COLUMN IF NOT EXISTS conditions_en TEXT NOT NULL DEFAULT '';
 
 -- Projets : type (filtres du portfolio), fonctionnalités, traductions.
--- « kind » : website | business | landing | portfolio | other. Les projets existants sont classés selon leur catégorie.
+-- « kind » : website | business | landing | portfolio | saas | other. Les projets existants sont classés selon leur catégorie.
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM information_schema.columns
@@ -259,6 +259,19 @@ BEGIN
     UPDATE projects SET kind = 'portfolio' WHERE category ILIKE '%portfolio%';
     UPDATE projects SET kind = 'business' WHERE kind = 'website' AND (category ILIKE '%commerce%' OR category ILIKE '%boutique%' OR category ILIKE '%business%' OR category ILIKE '%entreprise%');
     UPDATE projects SET kind = 'landing' WHERE kind = 'website' AND (category ILIKE '%landing%');
+  END IF;
+END $$;
+-- Ajout du type « saas » (filtre du portfolio) : on remplace la contrainte seulement si elle ne l'accepte pas encore.
+DO $$
+DECLARE c TEXT;
+BEGIN
+  SELECT conname INTO c FROM pg_constraint
+   WHERE conrelid = 'projects'::regclass AND contype = 'c' AND pg_get_constraintdef(oid) ILIKE '%kind%'
+     AND pg_get_constraintdef(oid) NOT ILIKE '%saas%' LIMIT 1;
+  IF c IS NOT NULL THEN
+    EXECUTE format('ALTER TABLE projects DROP CONSTRAINT %I', c);
+    ALTER TABLE projects ADD CONSTRAINT projects_kind_check
+      CHECK (kind IN ('website', 'business', 'landing', 'portfolio', 'saas', 'other'));
   END IF;
 END $$;
 ALTER TABLE projects ADD COLUMN IF NOT EXISTS category_en VARCHAR(80) NOT NULL DEFAULT '';

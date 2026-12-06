@@ -612,7 +612,7 @@
       { name: "title", label: "Titre", required: true, max: 120 },
       { name: "category", label: "Catégorie (affichée)", required: true, max: 80, placeholder: "Site vitrine, E-commerce…" },
       { name: "category_en", label: "Catégorie en anglais", max: 80, placeholder: "Business website, E-commerce…" },
-      { name: "kind", label: "Type (filtre du portfolio)", type: "select", options: [["website", "Sites web"], ["business", "Entreprises"], ["landing", "Landing pages"], ["portfolio", "Portfolio personnel"], ["other", "Autre"]] },
+      { name: "kind", label: "Type (filtre du portfolio)", type: "select", options: [["website", "Sites web"], ["business", "Entreprises"], ["landing", "Landing pages"], ["portfolio", "Portfolio personnel"], ["saas", "SaaS"], ["other", "Autre"]] },
       { name: "status", label: "Statut", type: "select", options: [["published", "Publié (visible sur le site)"], ["draft", "Brouillon (non visible)"]] },
       { name: "realized_on", label: "Date de réalisation", type: "date" },
       { name: "icon", label: "Icône (emoji)", max: 20 },

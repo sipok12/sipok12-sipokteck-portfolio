@@ -452,7 +452,7 @@ mountCrud("projects", {
     { name: "title", label: "Le titre", type: "string", min: 2, max: 120, required: true },
     { name: "category", label: "La catégorie", type: "string", min: 2, max: 80, required: true },
     { name: "category_en", label: "La catégorie (anglais)", type: "string", max: 80 },
-    { name: "kind", label: "Le type de projet", type: "enum", options: ["website", "business", "landing", "portfolio", "other"], default: "website" },
+    { name: "kind", label: "Le type de projet", type: "enum", options: ["website", "business", "landing", "portfolio", "saas", "other"], default: "website" },
     { name: "description", label: "La description", type: "text", min: 10, max: 2000, required: true },
     { name: "description_en", label: "La description (anglais)", type: "text", max: 2000 },
     { name: "features", label: "Les fonctionnalités", type: "text", max: 1500 },
